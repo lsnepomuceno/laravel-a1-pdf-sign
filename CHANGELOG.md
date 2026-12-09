@@ -13,7 +13,15 @@ a minor release; changing it is a major one.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [3.3.0] - 2026-12-09
+
+PHP 8.6, and nothing in the adapter's own behaviour. The constraint is now
+`>=8.4.1 <8.7`, the floor stays at 8.4.1, and the engine moves to signet-pdf
+3.1.0, which is where the ceiling actually lives.
+
+Nothing to do on upgrade. If you build the package in Docker, read
+[UPGRADE.md](UPGRADE.md) first: the official 8.6 images dropped three things
+the toolchain was relying on.
 
 ### Added
 
