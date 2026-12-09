@@ -1,7 +1,8 @@
 # 0005: PHP 8.4 and Laravel 13 as the floor
 
-**Status:** accepted, implemented. Revised once during the work: the first
-answer was Laravel 12.
+**Status:** accepted, implemented, and partly superseded on 2026-12-09 by the
+outcome below: the floor stands, the ceiling is now 8.6. Revised once during
+the work: the first answer was Laravel 12.
 
 ## Context
 
@@ -64,3 +65,31 @@ never exercises.
 - The local development floor sits above what is typically installed on a
   developer machine, which is why `.docker/` reproduces any cell.
 - v1's constraint `">=8.1 <8.5"` actively blocked PHP 8.5; that is fixed.
+
+## Outcome, 2026-12-09: the ceiling is 8.6, and what moved was elsewhere
+
+The constraint is now `">=8.4.1 <8.7"` and the matrix has three cells. The
+floor did not move: `symfony/process` 8.1.0 still requires 8.4.1, and nothing
+about 8.6 argues for leaving an 8.4 host behind.
+
+**The ceiling was never this package's to choose.** It sat at `<8.6` because
+`lsnepomuceno/signet-pdf` sat there, and the engine lives in that package
+([0039](0039-the-core-lives-in-signet-pdf.md)). signet-pdf 3.1.0, released on
+2026-12-09, carries `>=8.4.1 <8.7`, so the lock moves to it and this ceiling
+follows rather than leads.
+
+Three things the version strings do not show, all measured rather than assumed:
+
+- **`ext-mbstring` is no longer in the official images.** They are configured
+  with `--enable-mbstring` up to 8.5 and the 8.6 ones are not. Laravel requires
+  it, so the toolchain stops at the platform check, and Pint is a Box phar that
+  refuses to start before a single test runs. `.docker/` installs it when it is
+  missing.
+- **`pecl` is gone from the 8.6 images**, PEAR having been dropped, and neither
+  pcov 1.0.12 nor imagick 3.8.1 compiles on 8.6. Both are built from a pinned
+  commit now, on every version rather than only on 8.6.
+- **`cli` is the threaded build from 8.6 on**, so the `php86` service asks for
+  the `nts` tag.
+
+The `php83` service went with this. It predates the 8.4.1 floor and could not
+install the package it was there to test.
