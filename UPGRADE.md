@@ -1,5 +1,27 @@
 # Upgrading
 
+## From 3.2.0 to 3.3.0
+
+**Nothing to do, unless you build the package in Docker.** The constraint
+widens to `>=8.4.1 <8.7`, the engine moves to signet-pdf 3.1.0, and no
+behaviour changes.
+
+If you run PHP 8.6 in a container, three things in the official images changed
+under the version number, and each one stops the build rather than a test:
+
+- **`ext-mbstring` is gone.** The images are configured with
+  `--enable-mbstring` up to 8.5 and the 8.6 ones are not. Laravel requires it,
+  so `composer install` refuses on the platform check, which is the good case.
+  Pint ships as its own phar and fails earlier with less to read.
+- **`pecl` is gone**, PEAR having been dropped, so an image that installed an
+  extension with it no longer can.
+- **`cli` is the threaded build.** The non-threaded one moved to a tag of its
+  own, `nts`, so a Dockerfile that pins `php:8.6-cli-alpine` gets ZTS without
+  asking for it.
+
+`.docker/` in this repository handles all three and is the reference if you
+maintain your own image.
+
 ## From 3.1.0 to 3.2.0
 
 **One behaviour changes without an edit: the agent tools refuse a document
