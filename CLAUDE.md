@@ -59,7 +59,9 @@ docker compose -f .docker/compose.yaml run --rm php85 composer check
 
 Services `php83` / `php` (8.4) / `php85`. The image carries no verification instruments: veraPDF, qpdf, pyHanko and the Arlington model measure written bytes, and this package writes none.
 
-CI (`.github/workflows/main_action.yml`) runs PHP 8.4, 8.5 and 8.6 against Laravel 13, on pull requests to `main`. Keep it in sync with `composer.json` and the compatibility table in `README.md`.
+CI (`.github/workflows/main_action.yml`) runs PHP 8.4, 8.5 and 8.6 against Laravel 13, on pull requests to `main`.
+
+**This package raises its PHP range only after the engine has raised its own.** Composer intersects the `php` constraint of every locked package, so widening `require.php` here while the lock pins an older `lsnepomuceno/signet-pdf` changes nothing: the install is refused by the dependency. Release the engine, move the lock, then widen the constraint, the matrix, the README table and the badge together. `tests/Project/EngineTest.php` fails on any of the four falling out of step, which is also what keeps the matrix and `composer.json` in sync.
 
 ## Architecture
 

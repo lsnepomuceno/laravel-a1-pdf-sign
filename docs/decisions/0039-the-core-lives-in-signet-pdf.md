@@ -136,3 +136,22 @@ coverage was a CI-only gate that this work was the first to trip.
 prose.** `tests/Console/CheckEnvironmentTest.php` failed the moment the
 engine's own runner was resolved, which is the clearest statement of why the
 wrapper exists that this project has.
+
+## Outcome, 2026-12-09: the PHP range is the engine's to raise
+
+This record says a defect is fixed in one place and released twice. The same
+is true of a platform version, and that half was learned on PHP 8.6.
+
+Composer intersects the `php` constraint of every locked package, so the
+lowest ceiling in the tree is the one a consumer gets. The lock pinned
+signet-pdf 3.0.0 at `>=8.4.1 <8.6`, and widening the constraint here would
+have changed nothing: an install on 8.6 was refused by a dependency rather
+than by anything in this repository. signet-pdf 3.1.0 went out first, the lock
+moved to it, and only then did `>=8.4.1 <8.7` mean something here. Two
+releases, in that order.
+
+**The rule is now a gate.** `tests/Project/EngineTest.php` fails when this
+package's range reaches past the locked engine's at either end, when the CI
+matrix runs a version the constraint forbids or stops below the version it
+allows, and when the README's compatibility table or badge names a different
+range. Each of the four was proved to fail before the test was committed.
