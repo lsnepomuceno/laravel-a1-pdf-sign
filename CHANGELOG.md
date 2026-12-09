@@ -13,6 +13,22 @@ a minor release; changing it is a major one.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- **The documentation site leaves five `vite` advisories behind.** One high,
+  three medium and one low, all of them `<= 6.4.3` and all fixed in 6.4.4.
+  Dependabot cannot land it:
+  `vitepress` 1.6.4 asks for `vite ^5.4.14`, so its resolver reads the 6 line
+  as a conflict when the 6 line is there by an override to begin with. The
+  override moves by hand, to `^6.4.6` rather than `^6.4.4`, because a separate
+  advisory names 6.4.4 itself. The same change closed five of these in
+  `lsnepomuceno/signet-pdf` on the same day.
+
+  This is the site's toolchain rather than the package: `vite` is in neither
+  the runtime nor the development dependencies of the library.
+
 ## [3.2.0] - 2026-09-23
 
 The release that lets the application say which user an agent may read or
