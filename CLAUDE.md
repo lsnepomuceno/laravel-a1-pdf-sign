@@ -59,7 +59,7 @@ docker compose -f .docker/compose.yaml run --rm php85 composer check
 
 Services `php83` / `php` (8.4) / `php85`. The image carries no verification instruments: veraPDF, qpdf, pyHanko and the Arlington model measure written bytes, and this package writes none.
 
-CI (`.github/workflows/main_action.yml`) runs PHP 8.4 and 8.5 against Laravel 13, on pull requests to `main` and to `feat/v3` while the 3.0 line is in progress. Keep it in sync with `composer.json` and the compatibility table in `README.md`.
+CI (`.github/workflows/main_action.yml`) runs PHP 8.4, 8.5 and 8.6 against Laravel 13, on pull requests to `main`. Keep it in sync with `composer.json` and the compatibility table in `README.md`.
 
 ## Architecture
 

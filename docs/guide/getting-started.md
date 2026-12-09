@@ -11,7 +11,7 @@ facade is available immediately.
 
 | | |
 |---|---|
-| PHP | 8.4.1 – 8.5 |
+| PHP | 8.4.1 – 8.6 |
 | Laravel | 13 |
 | Extensions | `ext-json`, plus what signet-pdf requires: `openssl`, `mbstring`, `gd`, `zlib`, `sodium`, `fileinfo` |
 | `openssl` on `PATH` | for validation, and for reading legacy PFX bundles under OpenSSL 3 |

@@ -27,7 +27,7 @@
         "source": "https://github.com/lsnepomuceno/laravel-a1-pdf-sign"
     },
     "require": {
-        "php": ">=8.4.1 <8.6",
+        "php": ">=8.4.1 <8.7",
         "ext-json": "*",
         "illuminate/console": "^13",
         "illuminate/encryption": "^13",

@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img alt="PHP" src="https://img.shields.io/badge/php-8.4%20%E2%80%93%208.5-777bb4?style=flat-square&logo=php&logoColor=white">
+  <img alt="PHP" src="https://img.shields.io/badge/php-8.4%20%E2%80%93%208.6-777bb4?style=flat-square&logo=php&logoColor=white">
   <img alt="Laravel" src="https://img.shields.io/badge/laravel-13-ff2d20?style=flat-square&logo=laravel&logoColor=white">
   <img alt="PHPStan" src="https://img.shields.io/badge/phpstan-level%20max-2a2a2a?style=flat-square">
   <img alt="Type coverage" src="https://img.shields.io/badge/type%20coverage-100%25-1f7a3d?style=flat-square">
@@ -479,7 +479,7 @@ php artisan a1-pdf-sign:check
 
 | Package | Laravel | PHP | Engine |
 |---|---|---|---|
-| **^3** | ^13 | 8.4.1 – 8.5 | [signet-pdf ^3](https://github.com/lsnepomuceno/signet-pdf) |
+| **^3** | ^13 | 8.4.1 – 8.6 | [signet-pdf ^3](https://github.com/lsnepomuceno/signet-pdf) |
 | ^2 | ^13 | 8.4 – 8.5 | in-package |
 | ^1 | ^9 – ^12 | 8.1 – 8.4 | in-package |
 | ^0 | ^8 | ^7.4 | in-package |

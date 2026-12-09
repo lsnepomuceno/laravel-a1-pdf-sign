@@ -15,6 +15,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **PHP 8.6 is supported.** The constraint is now `>=8.4.1 <8.7` and CI runs
+  the suite on 8.4, 8.5 and 8.6 against Laravel 13. Nothing in `src/` changes:
+  the ceiling was never this package's to choose, because it sat at `<8.6`
+  while `lsnepomuceno/signet-pdf` sat there and the engine lives in that
+  package. signet-pdf 3.1.0 widened it, so the lock moves to 3.1.0 and this
+  ceiling follows. Three of signet-pdf's own dependencies move with it:
+  `intervention/image`, `intervention/gif` and `tecnickcom/tc-lib-pdf-sign`.
+
+  **`.docker/` has a `php86` service**, and reaching it took more than a
+  version string. The 8.6 images carry no `pecl`, PEAR having been dropped,
+  and neither pcov 1.0.12 nor imagick 3.8.1 compiles on 8.6, so both are built
+  from a pinned commit on every version. `cli` is the threaded build from 8.6
+  on, so the service asks for the `nts` tag. And `ext-mbstring` is not in the
+  8.6 images at all: Laravel requires it, so the toolchain stops at the
+  platform check, and Pint is a Box phar that refuses to start before a single
+  test runs. The image installs it only when it is missing, because installing
+  an extension the build already carries makes PHP warn at every startup.
+
+  Two things went with this. The `php83` service is gone, since it predates the
+  8.4.1 floor and could not install the package it was there to test. And the
+  Compose project name is pinned, because Compose derives it from the directory
+  holding the file, which is `.docker` here and `.docker` in signet-pdf too, so
+  both repositories were resolving to the project `docker` and sharing these
+  vendor volumes ([0005](docs/decisions/0005-php-and-laravel-floor.md)).
+
 ### Fixed
 
 - **The documentation site leaves five `vite` advisories behind.** One high,

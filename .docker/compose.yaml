@@ -3,10 +3,17 @@
 #   docker compose -f .docker/compose.yaml run --rm php   composer install
 #   docker compose -f .docker/compose.yaml run --rm php   vendor/bin/pest
 #   docker compose -f .docker/compose.yaml run --rm php85 composer check
+#   docker compose -f .docker/compose.yaml run --rm php86 composer check
 #
-# The `php` service (8.4 by default) covers day-to-day work; php83 and php85
-# cover the edges of the matrix. Each service keeps `vendor/` in its own named
+# The `php` service (8.4 by default) covers day-to-day work, and php85 and
+# php86 cover the rest of the matrix. Each keeps `vendor/` in its own named
 # volume so switching PHP versions does not invalidate the other install.
+#
+# **The project name is pinned.** Compose derives it from the directory holding
+# the file, which is `.docker` here and `.docker` in signet-pdf too, so without
+# the pin both repositories resolve to the project `docker` and share these
+# volumes. Installing in one then empties the other's container `vendor/`.
+name: laravel-a1-pdf-sign
 
 x-php: &php
   build:
@@ -30,17 +37,6 @@ services:
       - ../:/app
       - vendor-84:/app/vendor
 
-  php83:
-    <<: *php
-    build:
-      context: ..
-      dockerfile: .docker/Dockerfile
-      args:
-        PHP_VERSION: "8.3"
-    volumes:
-      - ../:/app
-      - vendor-83:/app/vendor
-
   php85:
     <<: *php
     build:
@@ -52,7 +48,21 @@ services:
       - ../:/app
       - vendor-85:/app/vendor
 
+  php86:
+    <<: *php
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+      args:
+        PHP_VERSION: "8.6"
+        # Not `cli`, which is the threaded build from 8.6 on. The Dockerfile
+        # argument says why.
+        PHP_TAG: "nts"
+    volumes:
+      - ../:/app
+      - vendor-86:/app/vendor
+
 volumes:
-  vendor-83:
   vendor-84:
   vendor-85:
+  vendor-86:
