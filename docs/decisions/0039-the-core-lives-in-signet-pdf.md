@@ -1,6 +1,6 @@
 # 0039: The core lives in signet-pdf, and this package is the Laravel adapter
 
-**Status:** decided. Implementation is tracked by #313.
+**Status:** accepted, implemented in 3.0.0 (#313).
 
 ## Context
 

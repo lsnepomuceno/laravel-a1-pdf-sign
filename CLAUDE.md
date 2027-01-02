@@ -57,7 +57,7 @@ A Husky `pre-commit` hook formats staged PHP files with Pint and runs PHPStan (`
 docker compose -f .docker/compose.yaml run --rm php85 composer check
 ```
 
-Services `php83` / `php` (8.4) / `php85`. The image carries no verification instruments: veraPDF, qpdf, pyHanko and the Arlington model measure written bytes, and this package writes none.
+Services `php` (8.4) / `php85` / `php86`. The image carries no verification instruments: veraPDF, qpdf, pyHanko and the Arlington model measure written bytes, and this package writes none.
 
 CI (`.github/workflows/main_action.yml`) runs PHP 8.4, 8.5 and 8.6 against Laravel 13, on pull requests to `main`.
 
