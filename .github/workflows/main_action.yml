@@ -143,6 +143,13 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      # Before the update, and that order is the point. Every other audit here
+      # runs after `composer update`, so it reads versions resolved a moment
+      # ago and never the committed lock, which is what a contributor installs.
+      # On 2027-01-02 the lock had 49 advisories and every job was green.
+      - name: Audit the committed lock
+        run: composer audit --locked --abandoned=ignore
+
       - name: Install dependencies
         run: composer update --prefer-dist --prefer-stable --no-interaction --no-progress
 

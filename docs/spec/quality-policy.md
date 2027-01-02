@@ -28,6 +28,18 @@ release, and the first pull request to trip it was green locally and red in CI
 on a number no local command reported. **A gate CI runs and the documented
 local command does not is a gate discovered on a pull request.**
 
+## The lock is audited, and so is what it resolves to
+
+CI runs `composer update` before the suite, so an audit after it describes
+versions resolved that minute. The `quality` job therefore audits the committed
+lock first, with `composer audit --locked`, and the matrix jobs audit the
+updated tree.
+
+Both are needed. The first covers what a contributor gets from
+`composer install`, the second what a consumer resolves today. Neither is in
+`composer check`, because an advisory is published on its own schedule and
+would fail a commit that touched no dependency.
+
 ## PHPStan at level max, with no baseline
 
 The baseline was deleted rather than shrunk. The gate is "no errors", not "no
